@@ -420,7 +420,7 @@
         <div class="field">
           <label for="bill">Mahine ka bijli ka bill <output id="billOut">Rs 30,000</output></label>
           <input type="range" id="bill" min="5000" max="200000" step="1000" value="30000">
-          <div class="range-ends"><span>Rs 5,000</span><span>Rs 2,00,000</span></div>
+          <div class="range-ends"><span>Rs 5,000</span><span>Rs 200,000</span></div>
         </div>
 
         <div class="field">
@@ -547,10 +547,10 @@
     <div class="head"><span class="tag">LOAD CALCULATOR</span><h2>Ghar ka load gin kar <span class="cyan">system chuno</span></h2><p>AC, pankhe, fridge aur lights ki tadaad likho. Tool foran batayega kul load kitna hai aur kitne kW ka system munasib rahega.</p></div>
     <div class="card" style="padding:24px">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
-        <label>AC (1.5 ton)<input id="acN" type="number" min="0" value="1" style="width:100%;padding:12px;border-radius:12px"></label>
-        <label>Pankhe<input id="fanN" type="number" min="0" value="4" style="width:100%;padding:12px;border-radius:12px"></label>
-        <label>Fridge<input id="fridgeN" type="number" min="0" value="1" style="width:100%;padding:12px;border-radius:12px"></label>
-        <label>Lights<input id="lightN" type="number" min="0" value="8" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>AC (1.5 ton)<input id="acN" type="number" min="0" step="1" inputmode="numeric" value="1" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>Pankhe<input id="fanN" type="number" min="0" step="1" inputmode="numeric" value="4" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>Fridge<input id="fridgeN" type="number" min="0" step="1" inputmode="numeric" value="1" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>Lights<input id="lightN" type="number" min="0" step="1" inputmode="numeric" value="8" style="width:100%;padding:12px;border-radius:12px"></label>
       </div>
       <p id="loadOut" style="margin-top:18px;font-size:1.25rem;font-weight:800"></p>
     </div>
@@ -564,7 +564,7 @@
     </div>
     <div class="card" style="padding:24px;margin-top:18px">
       <h3>Rate reminder lagao</h3><p>Apna naam aur sheher save kar lo, website yaad rakhegi. Koi password nahi, koi spam nahi.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input id="remName" placeholder="Naam" style="padding:12px;border-radius:12px;flex:1"><input id="remCity" placeholder="Sheher" style="padding:12px;border-radius:12px;flex:1"><button class="btn btn-sun" id="remBtn" type="button">Reminder save karo</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input id="remName" placeholder="Naam" required autocomplete="name" style="padding:12px;border-radius:12px;flex:1"><input id="remCity" placeholder="Sheher" required autocomplete="address-level2" style="padding:12px;border-radius:12px;flex:1"><button class="btn btn-sun" id="remBtn" type="button">Reminder save karo</button></div>
       <p id="remOut" style="margin-top:12px;font-weight:700"></p>
     </div>
   </section>
@@ -578,11 +578,12 @@
   </section>
 <script>
 (function(){
- function load(){var ac=+document.getElementById('acN').value||0,fan=+document.getElementById('fanN').value||0,fr=+document.getElementById('fridgeN').value||0,li=+document.getElementById('lightN').value||0;var w=ac*1800+fan*75+fr*200+li*15;var kw=Math.max(1,Math.ceil(w/800));document.getElementById('loadOut').textContent='Kul load takreeban '+w.toLocaleString()+' watt hai. Munasib system takreeban '+kw+' kW rahega.';}
- ['acN','fanN','fridgeN','lightN'].forEach(function(id){document.getElementById(id).addEventListener('input',load)});load();
+ function count(id){var el=document.getElementById(id),v=Number(el.value);if(!isFinite(v)||v<0){v=0;if(el.value!==''&&Number(el.value)<0)el.value='0';}return Math.floor(v);}
+ function load(){var ac=count('acN'),fan=count('fanN'),fr=count('fridgeN'),li=count('lightN');var w=ac*1800+fan*75+fr*200+li*15;var kw=Math.max(1,Math.ceil(w/800));document.getElementById('loadOut').textContent='Kul load takreeban '+w.toLocaleString('en-US')+' watt hai. Munasib system takreeban '+kw+' kW rahega.';}
+ ['acN','fanN','fridgeN','lightN'].forEach(function(id){document.getElementById(id).addEventListener('input',load);document.getElementById(id).addEventListener('change',load)});load();
  var d=new Date();document.getElementById('todayRate').textContent='RATES: '+d.toLocaleDateString('en-GB');
- document.getElementById('remBtn').onclick=function(){var n=document.getElementById('remName').value,c=document.getElementById('remCity').value;localStorage.setItem('solarReminder',JSON.stringify({n:n,c:c}));document.getElementById('remOut').textContent='Save ho gaya '+(n||'')+' — '+(c||'')+' ke rates roz check karna yaad rahega.';};
- var old=localStorage.getItem('solarReminder');if(old){try{var o=JSON.parse(old);document.getElementById('remOut').textContent='Aap ka reminder save hai: '+(o.n||'')+' '+(o.c||'');}catch(e){}}
+ document.getElementById('remBtn').onclick=function(){var n=document.getElementById('remName').value.trim(),c=document.getElementById('remCity').value.trim(),out=document.getElementById('remOut');if(!n||!c){out.textContent='Pehle naam aur sheher dono likhein, phir reminder save hoga.';(!n?document.getElementById('remName'):document.getElementById('remCity')).focus();return;}localStorage.setItem('solarReminder',JSON.stringify({n:n,c:c}));out.textContent='Save ho gaya '+n+' — '+c+' ke rates roz check karna yaad rahega.';};
+ var old=localStorage.getItem('solarReminder');if(old){try{var o=JSON.parse(old);if(o.n&&o.c)document.getElementById('remOut').textContent='Aap ka reminder save hai: '+o.n+' '+o.c;else localStorage.removeItem('solarReminder');}catch(e){localStorage.removeItem('solarReminder');}}
 })();
 </script>
 <!-- SEO-LINKS-START -->
@@ -639,7 +640,7 @@
     t+=1;
     var kw=5.1+Math.sin(t/3)*0.55+Math.random()*0.15;
     kwEl.textContent=kw.toFixed(1)+' kW';
-    saveEl.textContent='Rs '+(1180+Math.round(t*7)%420).toLocaleString('en-PK');
+    saveEl.textContent='Rs '+(1180+Math.round(t*7)%420).toLocaleString('en-US');
   },1600);
 
   /* ---------- data ---------- */
@@ -739,11 +740,11 @@
 
   function lakh(n){
     if(n>=100000) return 'Rs '+(n/100000).toFixed(1).replace(/\.0$/,'')+' lakh';
-    return 'Rs '+Math.round(n).toLocaleString('en-PK');
+    return 'Rs '+Math.round(n).toLocaleString('en-US');
   }
   function calc(){
     var bill=parseInt(billEl.value,10);
-    billOut.textContent='Rs '+bill.toLocaleString('en-PK');
+    billOut.textContent='Rs '+bill.toLocaleString('en-US');
     var city=CITIES[parseInt(citySel.value,10)];
     var units=bill/55; /* takhmini fi unit rate */
     var kwRaw=units/(30*city.sun*0.82);
