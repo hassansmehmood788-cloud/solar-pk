@@ -18,4 +18,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://hassansmehmood788-cloud.github.io/solar-pk/sitemap.xml
+Sitemap: https://solar-pk.duckdns.org/sitemap.xml

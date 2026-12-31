@@ -2,18 +2,18 @@
 
 > Pakistan ke liye muft solar calculator, takhmini rates, companies comparison aur sheher guides. Rates takhmini hain, last update 31 December 2026.
 
-- [Solar calculator aur rates](https://hassansmehmood788-cloud.github.io/solar-pk/): Bill se system size, kharcha, battery aur payback.
-- [Net metering guide](https://hassansmehmood788-cloud.github.io/solar-pk/net-metering-pakistan/): Net metering aur net billing asaan alfaaz mein.
-- [3kW solar system Pakistan](https://hassansmehmood788-cloud.github.io/solar-pk/3kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
-- [5kW solar system Pakistan](https://hassansmehmood788-cloud.github.io/solar-pk/5kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
-- [10kW solar system Pakistan](https://hassansmehmood788-cloud.github.io/solar-pk/10kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
-- [Solar Karachi](https://hassansmehmood788-cloud.github.io/solar-pk/solar-karachi/): Dhoop 5.8 ghante roz, qeemat aur units.
-- [Solar Lahore](https://hassansmehmood788-cloud.github.io/solar-pk/solar-lahore/): Dhoop 5.2 ghante roz, qeemat aur units.
-- [Solar Islamabad](https://hassansmehmood788-cloud.github.io/solar-pk/solar-islamabad/): Dhoop 5.0 ghante roz, qeemat aur units.
-- [Solar Faisalabad](https://hassansmehmood788-cloud.github.io/solar-pk/solar-faisalabad/): Dhoop 5.4 ghante roz, qeemat aur units.
-- [Solar Multan](https://hassansmehmood788-cloud.github.io/solar-pk/solar-multan/): Dhoop 5.9 ghante roz, qeemat aur units.
-- [Solar Peshawar](https://hassansmehmood788-cloud.github.io/solar-pk/solar-peshawar/): Dhoop 5.3 ghante roz, qeemat aur units.
-- [Solar Quetta](https://hassansmehmood788-cloud.github.io/solar-pk/solar-quetta/): Dhoop 6.2 ghante roz, qeemat aur units.
-- [Solar Hyderabad](https://hassansmehmood788-cloud.github.io/solar-pk/solar-hyderabad/): Dhoop 5.9 ghante roz, qeemat aur units.
-- [Solar Rawalpindi](https://hassansmehmood788-cloud.github.io/solar-pk/solar-rawalpindi/): Dhoop 5.0 ghante roz, qeemat aur units.
-- [Solar Gujranwala](https://hassansmehmood788-cloud.github.io/solar-pk/solar-gujranwala/): Dhoop 5.2 ghante roz, qeemat aur units.
+- [Solar calculator aur rates](https://solar-pk.duckdns.org/): Bill se system size, kharcha, battery aur payback.
+- [Net metering guide](https://solar-pk.duckdns.org/net-metering-pakistan/): Net metering aur net billing asaan alfaaz mein.
+- [3kW solar system Pakistan](https://solar-pk.duckdns.org/3kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
+- [5kW solar system Pakistan](https://solar-pk.duckdns.org/5kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
+- [10kW solar system Pakistan](https://solar-pk.duckdns.org/10kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
+- [Solar Karachi](https://solar-pk.duckdns.org/solar-karachi/): Dhoop 5.8 ghante roz, qeemat aur units.
+- [Solar Lahore](https://solar-pk.duckdns.org/solar-lahore/): Dhoop 5.2 ghante roz, qeemat aur units.
+- [Solar Islamabad](https://solar-pk.duckdns.org/solar-islamabad/): Dhoop 5.0 ghante roz, qeemat aur units.
+- [Solar Faisalabad](https://solar-pk.duckdns.org/solar-faisalabad/): Dhoop 5.4 ghante roz, qeemat aur units.
+- [Solar Multan](https://solar-pk.duckdns.org/solar-multan/): Dhoop 5.9 ghante roz, qeemat aur units.
+- [Solar Peshawar](https://solar-pk.duckdns.org/solar-peshawar/): Dhoop 5.3 ghante roz, qeemat aur units.
+- [Solar Quetta](https://solar-pk.duckdns.org/solar-quetta/): Dhoop 6.2 ghante roz, qeemat aur units.
+- [Solar Hyderabad](https://solar-pk.duckdns.org/solar-hyderabad/): Dhoop 5.9 ghante roz, qeemat aur units.
+- [Solar Rawalpindi](https://solar-pk.duckdns.org/solar-rawalpindi/): Dhoop 5.0 ghante roz, qeemat aur units.
+- [Solar Gujranwala](https://solar-pk.duckdns.org/solar-gujranwala/): Dhoop 5.2 ghante roz, qeemat aur units.
