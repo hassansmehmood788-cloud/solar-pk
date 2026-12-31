@@ -17,3 +17,7 @@
 - [Solar Hyderabad](https://solar-pk.duckdns.org/solar-hyderabad/): Dhoop 5.9 ghante roz, qeemat aur units.
 - [Solar Rawalpindi](https://solar-pk.duckdns.org/solar-rawalpindi/): Dhoop 5.0 ghante roz, qeemat aur units.
 - [Solar Gujranwala](https://solar-pk.duckdns.org/solar-gujranwala/): Dhoop 5.2 ghante roz, qeemat aur units.
+- [Solar daily updates](https://solar-pk.duckdns.org/updates/): Government plan, rates aur net billing ki taaza khabar tareekh ke saath.
+- [Muft solar Punjab criteria](https://solar-pk.duckdns.org/muft-solar-punjab/): 0-200 units, 2kW load, balloting aur exclusions, official portal source ke saath.
+- [Solar panel safai](https://solar-pk.duckdns.org/solar-panel-safai/): Panel kab aur kaise dhona chahiye.
+- [Solar system life checklist](https://solar-pk.duckdns.org/solar-panel-life/): Panel, inverter aur battery ki umar badhana aur monthly checking.
