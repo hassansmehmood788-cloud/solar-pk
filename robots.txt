@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hassansmehmood788-cloud.github.io/solar-pk/sitemap.xml

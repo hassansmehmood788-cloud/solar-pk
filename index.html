@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Solar PK — Solar Calculator, Rates aur Guides Pakistan</title>
+<meta name="description" content="Pakistan ke liye solar calculator, panel battery inverter rates, companies comparison, sheher ki dhoop, government net metering maloomat aur nayi technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#050b1e; --bg2:#081331; --panel:rgba(13,27,64,.72); --panel2:rgba(18,38,88,.85);
+    --line:rgba(94,200,255,.22); --ink:#f4f8ff; --mut:#b9c9e8; --dim:#8fa5cc;
+    --cyan:#22d3ee; --blue:#3b82f6; --amber:#ffb020; --sun:#ffd23f; --green:#34d399; --pink:#f472b6;
+    --r:20px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:"Outfit",system-ui,sans-serif; font-size:18px; line-height:1.55;
+    background:
+      radial-gradient(900px 520px at 85% -5%, rgba(255,176,32,.20), transparent 60%),
+      radial-gradient(1000px 700px at -10% 30%, rgba(34,211,238,.14), transparent 60%),
+      radial-gradient(800px 600px at 110% 75%, rgba(59,130,246,.16), transparent 60%),
+      linear-gradient(180deg,#04081a, var(--bg) 30%, #060e28 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  body::before{ /* digital grid */
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      linear-gradient(rgba(94,200,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,200,255,.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+  }
+  main,header,footer{position:relative; z-index:1}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{line-height:1.12; margin:0; letter-spacing:-.01em}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .amber{color:var(--amber)} .cyan{color:var(--cyan)} .green{color:var(--green)}
+
+  /* ---------- top bar ---------- */
+  header{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(5,11,30,.78); border-bottom:1px solid var(--line)}
+  .bar{display:flex; align-items:center; gap:18px; min-height:66px}
+  .brand{display:flex; align-items:center; gap:11px; font-weight:900; font-size:1.25rem; letter-spacing:.02em; color:var(--ink); text-decoration:none; min-height:44px}
+  .brand .orb{width:34px;height:34px;border-radius:50%;flex:none;position:relative;
+    background:radial-gradient(circle at 35% 35%, #fff7cc, var(--sun) 45%, #ff8a00 100%);
+    box-shadow:0 0 18px rgba(255,190,40,.85), 0 0 42px rgba(255,150,0,.4)}
+  .brand small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+  nav{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap; justify-content:flex-end}
+  nav a{color:var(--mut); text-decoration:none; font-weight:600; font-size:1rem; padding:10px 13px; border-radius:12px; min-height:44px; display:inline-flex; align-items:center}
+  nav a:hover{color:#fff; background:rgba(34,211,238,.12)}
+  .mock{flex:none; font-size:.8rem; font-weight:800; letter-spacing:.06em; color:#1a1200; background:linear-gradient(90deg,var(--sun),var(--amber)); padding:7px 12px; border-radius:999px}
+
+  /* ---------- hero / 3d slider ---------- */
+  .hero{padding:34px 0 8px}
+  .stage{
+    position:relative; border-radius:28px; overflow:hidden; border:1px solid var(--line);
+    background:linear-gradient(180deg,#0a1e52 0%, #0b2a6b 34%, #0a3d7a 55%, #06204a 100%);
+    min-height:560px; box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,.07) 50%, transparent 60%);
+    background-size:250% 100%; animation:shine 7s linear infinite}
+  @keyframes shine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+  .stars{position:absolute;inset:0;background-image:
+    radial-gradient(2px 2px at 12% 18%, #cfe9ff, transparent),
+    radial-gradient(1.6px 1.6px at 32% 10%, #fff, transparent),
+    radial-gradient(2px 2px at 55% 22%, #cfe9ff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 8%, #fff, transparent),
+    radial-gradient(2px 2px at 88% 30%, #ffe9b0, transparent),
+    radial-gradient(1.5px 1.5px at 45% 34%, #fff, transparent);
+    opacity:.8}
+  /* sun */
+  .sun{position:absolute; top:34px; right:6%; width:150px; height:150px; z-index:3}
+  .sun .core{position:absolute; inset:26px; border-radius:50%;
+    background:radial-gradient(circle at 38% 36%, #fffbe6, var(--sun) 48%, #ff9500 100%);
+    box-shadow:0 0 44px 14px rgba(255,190,40,.75), 0 0 120px 46px rgba(255,150,0,.35);
+    animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .sun .rays{position:absolute; inset:0; animation:spin 26s linear infinite}
+  .sun .rays i{position:absolute; left:50%; top:50%; width:5px; height:26px; margin:-13px 0 0 -2.5px; border-radius:4px;
+    background:linear-gradient(180deg, rgba(255,210,63,0), rgba(255,210,63,.95));
+    transform-origin:50% 50%}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .beams{position:absolute; top:0; right:0; width:72%; height:430px; z-index:2; pointer-events:none;
+    background:conic-gradient(from 205deg at 90% 12%, transparent 0deg, rgba(255,205,70,.20) 14deg, transparent 30deg, rgba(255,205,70,.13) 46deg, transparent 62deg, rgba(255,205,70,.18) 78deg, transparent 95deg);
+    filter:blur(3px);
+    -webkit-mask-image:radial-gradient(ellipse 78% 78% at 90% 12%, #000 25%, transparent 78%);
+    mask-image:radial-gradient(ellipse 78% 78% at 90% 12%, #000 25%, transparent 78%)}
+  /* poles + wires */
+  .wires{position:absolute; left:0; right:0; top:96px; width:100%; height:230px; z-index:2; overflow:visible}
+  .wire{fill:none; stroke:rgba(190,225,255,.75); stroke-width:2.4}
+  .wire-glow{fill:none; stroke:var(--cyan); stroke-width:3.4; stroke-linecap:round; stroke-dasharray:3 26; opacity:.95;
+    filter:drop-shadow(0 0 6px var(--cyan)); animation:flow 1.15s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-29}}
+  .pole{stroke:#0b1c42; stroke-width:9; stroke-linecap:round}
+  .pole-arm{stroke:#0b1c42; stroke-width:7; stroke-linecap:round}
+  .pole-edge{stroke:rgba(140,210,255,.55); stroke-width:2}
+  /* 3d ground + panels */
+  .ground{position:absolute; left:-12%; right:-12%; bottom:-46px; height:300px; z-index:2;
+    transform:perspective(720px) rotateX(58deg); transform-origin:50% 100%;
+    background:
+      linear-gradient(rgba(34,211,238,.28) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(34,211,238,.28) 2px, transparent 2px),
+      linear-gradient(180deg, rgba(8,60,110,.25), rgba(3,20,52,.92));
+    background-size:64px 64px, 64px 64px, 100% 100%}
+  .panel-field{position:absolute; left:0; right:0; bottom:14px; height:250px; z-index:4; perspective:900px; pointer-events:none}
+  .prow{position:absolute; left:50%; display:flex; gap:16px; transform-style:preserve-3d}
+  .prow.r1{bottom:118px; transform:translateX(-50%) scale(.62)}
+  .prow.r2{bottom:58px; transform:translateX(-50%) scale(.85)}
+  .prow.r3{bottom:-6px; transform:translateX(-50%) scale(1.12)}
+  .pv{
+    width:150px; height:96px; border-radius:8px; position:relative; flex:none;
+    transform:rotateX(52deg) rotateZ(-4deg); transform-style:preserve-3d;
+    background:
+      repeating-linear-gradient(90deg, rgba(160,225,255,.5) 0 2px, transparent 2px 25px),
+      repeating-linear-gradient(0deg, rgba(160,225,255,.5) 0 2px, transparent 2px 24px),
+      linear-gradient(135deg,#1d6fe0, #0a2f7d 55%, #123f9e);
+    border:3px solid #bfe6ff;
+    box-shadow:0 22px 30px rgba(0,0,0,.55), 0 0 26px rgba(59,160,255,.45), inset 0 0 34px rgba(120,210,255,.5);
+    animation:tilt 6s ease-in-out infinite;
+  }
+  .pv::after{content:""; position:absolute; inset:0; border-radius:6px;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 62%);
+    background-size:240% 100%; animation:sweep 4.4s ease-in-out infinite}
+  @keyframes sweep{0%{background-position:130% 0}55%,100%{background-position:-130% 0}}
+  @keyframes tilt{0%,100%{transform:rotateX(52deg) rotateZ(-4deg)}50%{transform:rotateX(46deg) rotateZ(-2deg)}}
+  .prow .pv:nth-child(2){animation-delay:.5s}.prow .pv:nth-child(3){animation-delay:1s}.prow .pv:nth-child(4){animation-delay:1.5s}
+  .stage[data-slide="1"] .pv{background:
+      repeating-linear-gradient(90deg, rgba(190,255,230,.5) 0 2px, transparent 2px 25px),
+      repeating-linear-gradient(0deg, rgba(190,255,230,.5) 0 2px, transparent 2px 24px),
+      linear-gradient(135deg,#0e9f7a,#065f46 55%,#0b7a5c); box-shadow:0 22px 30px rgba(0,0,0,.55),0 0 26px rgba(52,211,153,.5), inset 0 0 34px rgba(140,255,215,.45)}
+  .stage[data-slide="2"] .pv{background:
+      repeating-linear-gradient(90deg, rgba(255,225,170,.55) 0 2px, transparent 2px 25px),
+      repeating-linear-gradient(0deg, rgba(255,225,170,.55) 0 2px, transparent 2px 24px),
+      linear-gradient(135deg,#b45309,#7c2d12 55%,#9a3412); box-shadow:0 22px 30px rgba(0,0,0,.55),0 0 26px rgba(255,176,32,.55), inset 0 0 34px rgba(255,210,120,.5)}
+  /* hero copy */
+  .hero-copy{position:relative; z-index:6; padding:52px 46px 300px; max-width:660px}
+  .kicker{display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:.92rem; letter-spacing:.14em; color:var(--cyan);
+    border:1px solid var(--line); background:rgba(8,25,64,.65); padding:8px 14px; border-radius:999px}
+  .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+  .slide{display:none}
+  .slide.on{display:block; animation:rise .55s ease both}
+  @keyframes rise{from{opacity:.25; transform:translateY(12px)}to{opacity:1; transform:none}}
+  .slide h1{font-size:clamp(2.3rem,5.6vw,3.9rem); font-weight:900; margin:20px 0 14px; text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  .slide h1 .hl{background:linear-gradient(92deg,var(--sun),var(--amber) 55%,#ff7a00); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .slide p{font-size:1.22rem; color:#e2ecff; max-width:34em; text-shadow:0 2px 14px rgba(0,0,0,.5)}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px}
+  .btn{display:inline-flex; align-items:center; gap:9px; min-height:54px; padding:13px 26px; border-radius:16px; font-weight:800; font-size:1.08rem;
+    text-decoration:none; border:1px solid transparent; cursor:pointer; font-family:inherit}
+  .btn-sun{background:linear-gradient(92deg,var(--sun),#ff9500); color:#241500; box-shadow:0 12px 34px rgba(255,160,0,.4)}
+  .btn-ghost{background:rgba(10,28,72,.7); color:#fff; border-color:var(--line); backdrop-filter:blur(6px)}
+  .btn:hover{filter:brightness(1.08)}
+  .slider-ui{position:absolute; z-index:7; left:46px; bottom:238px; display:flex; align-items:center; gap:14px}
+  .dots{display:flex; gap:9px}
+  .dots button{width:44px; height:44px; border-radius:50%; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; padding:0}
+  .dots button i{display:block; width:26px; height:7px; border-radius:99px; background:rgba(255,255,255,.35); transition:.3s}
+  .dots button.on i{width:44px; background:linear-gradient(90deg,var(--cyan),var(--sun)); box-shadow:0 0 12px rgba(34,211,238,.8)}
+  .arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(8,25,64,.75);color:#fff;font-size:1.25rem;cursor:pointer}
+  .live-stats{position:absolute; z-index:7; right:26px; bottom:238px; display:flex; gap:12px}
+  .stat{background:rgba(6,20,52,.78); border:1px solid var(--line); border-radius:16px; padding:12px 18px; backdrop-filter:blur(8px); text-align:center; min-width:118px}
+  .stat b{display:block; font-size:1.5rem; font-family:"IBM Plex Mono",monospace; color:var(--sun)}
+  .stat span{font-size:.86rem; color:var(--mut); font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 6px}
+  .sec-head{max-width:760px; margin-bottom:30px}
+  .sec-head .tag{font-weight:800; letter-spacing:.16em; font-size:.88rem; color:var(--cyan)}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem); font-weight:900; margin:10px 0 10px}
+  .sec-head p{color:var(--mut); font-size:1.13rem}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); backdrop-filter:blur(8px)}
+  .note{border:1px dashed rgba(255,176,32,.55); background:rgba(255,176,32,.08); color:#ffe3ae; border-radius:14px; padding:14px 18px; font-size:1.02rem; font-weight:600}
+
+  /* services strip */
+  .services{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
+  .svc{padding:24px 22px; position:relative; overflow:hidden; transition:transform .25s}
+  .svc:hover{transform:translateY(-5px)}
+  .svc .ic{font-size:2rem; width:62px; height:62px; display:grid; place-items:center; border-radius:18px; margin-bottom:14px;
+    background:linear-gradient(145deg, rgba(34,211,238,.25), rgba(59,130,246,.12)); border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(0,0,0,.35)}
+  .svc h3{font-size:1.28rem; font-weight:800; margin-bottom:6px}
+  .svc p{color:var(--mut); font-size:1.02rem}
+
+  /* calculator */
+  .calc{display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:stretch}
+  .calc-in{padding:30px}
+  .field{margin-bottom:28px}
+  .field label{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:800; font-size:1.14rem; margin-bottom:12px}
+  .field label output{font-family:"IBM Plex Mono",monospace; color:var(--sun); font-size:1.3rem}
+  input[type=range]{width:100%; height:44px; accent-color:var(--amber); cursor:pointer; margin:0}
+  .range-ends{display:flex; justify-content:space-between; color:var(--dim); font-size:.92rem; font-weight:600}
+  select{width:100%; min-height:56px; border-radius:14px; border:1px solid var(--line); background:var(--panel2); color:#fff;
+    font-family:inherit; font-size:1.12rem; font-weight:700; padding:12px 16px; cursor:pointer}
+  .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .seg button{min-height:54px; border-radius:14px; border:1px solid var(--line); background:rgba(10,28,72,.6); color:var(--mut);
+    font-family:inherit; font-size:1.05rem; font-weight:800; cursor:pointer; padding:10px}
+  .seg button.on{background:linear-gradient(92deg, rgba(34,211,238,.3), rgba(59,130,246,.3)); color:#fff; border-color:var(--cyan); box-shadow:0 0 18px rgba(34,211,238,.35)}
+  .calc-out{padding:30px; background:linear-gradient(160deg, rgba(20,48,110,.9), rgba(8,22,56,.92)); position:relative; overflow:hidden}
+  .calc-out::before{content:""; position:absolute; top:-70px; right:-70px; width:230px; height:230px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,190,40,.4), transparent 65%)}
+  .calc-out h3{font-size:1.35rem; font-weight:900; margin-bottom:20px; position:relative}
+  .out-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; position:relative}
+  .out{background:rgba(5,14,38,.65); border:1px solid var(--line); border-radius:16px; padding:18px}
+  .out span{display:block; color:var(--mut); font-weight:700; font-size:.98rem; margin-bottom:4px}
+  .out b{font-family:"IBM Plex Mono",monospace; font-size:1.72rem; color:#fff; line-height:1.15}
+  .out b small{font-size:1rem; color:var(--cyan)}
+  .out.big{grid-column:1/-1; background:linear-gradient(92deg, rgba(255,176,32,.22), rgba(255,122,0,.12)); border-color:rgba(255,176,32,.5)}
+  .out.big b{color:var(--sun); font-size:2rem}
+  .calc-out .note{margin-top:18px; position:relative}
+
+  /* rates */
+  .rates{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .rate{padding:26px 24px; position:relative; overflow:hidden}
+  .rate::before{content:""; position:absolute; inset:0 0 auto; height:4px; background:linear-gradient(90deg,var(--cyan),var(--blue))}
+  .rate.hot::before{background:linear-gradient(90deg,var(--sun),#ff7a00)}
+  .rate .ric{font-size:1.9rem; margin-bottom:10px}
+  .rate h3{font-size:1.3rem; font-weight:800}
+  .rate .what{color:var(--mut); font-size:1rem; margin:5px 0 14px}
+  .rate .price{font-family:"IBM Plex Mono",monospace; font-size:1.42rem; font-weight:700; color:var(--sun)}
+  .rate .per{color:var(--dim); font-size:.95rem; font-weight:600}
+
+  /* companies */
+  .comp{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .co{padding:26px; display:flex; gap:18px; transition:transform .25s}
+  .co:hover{transform:translateY(-4px)}
+  .co .badge{flex:none; width:72px; height:72px; border-radius:20px; display:grid; place-items:center; font-weight:900; font-size:1.35rem; color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 12px 26px rgba(0,0,0,.4); transform:perspective(300px) rotateY(-10deg) rotateX(6deg)}
+  .co h3{font-size:1.42rem; font-weight:900}
+  .co .type{color:var(--cyan); font-weight:800; font-size:.95rem; letter-spacing:.05em}
+  .co p{color:var(--mut); margin-top:7px; font-size:1.04rem}
+  .co .best{margin-top:11px; font-weight:700; color:#e8f1ff}
+  .co .best b{color:var(--green)}
+  .verdict{margin-top:20px; padding:28px; background:linear-gradient(120deg, rgba(52,211,153,.14), rgba(34,211,238,.1)); border:1px solid rgba(52,211,153,.4); border-radius:var(--r)}
+  .verdict h3{font-size:1.45rem; font-weight:900; margin-bottom:10px}
+  .verdict p{color:#dff3ff; font-size:1.12rem}
+
+  /* cities */
+  .cities{display:grid; grid-template-columns:repeat(5,1fr); gap:14px}
+  .city{padding:22px 18px; text-align:left; cursor:pointer; font-family:inherit; color:var(--ink); width:100%; transition:transform .2s, border-color .2s}
+  .city:hover{transform:translateY(-4px); border-color:var(--amber)}
+  .city h3{font-size:1.3rem; font-weight:900}
+  .city .sunbar{height:9px; border-radius:99px; background:rgba(255,255,255,.12); margin:13px 0 9px; overflow:hidden}
+  .city .sunbar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--amber),var(--sun)); box-shadow:0 0 12px rgba(255,190,40,.8)}
+  .city .hrs{font-family:"IBM Plex Mono",monospace; color:var(--sun); font-weight:700; font-size:1.05rem}
+  .city p{color:var(--mut); font-size:.98rem; margin-top:6px}
+  .city .go{color:var(--cyan); font-weight:800; font-size:.95rem; margin-top:10px; display:block}
+
+  /* technology */
+  .tech{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .tcard{padding:30px; position:relative; overflow:hidden}
+  .tcard .glow{position:absolute; width:190px; height:190px; border-radius:50%; top:-80px; right:-60px; filter:blur(6px); opacity:.5}
+  .tcard h3{font-size:1.55rem; font-weight:900; position:relative}
+  .tcard .en{font-family:"IBM Plex Mono",monospace; color:var(--cyan); font-weight:700; letter-spacing:.08em; font-size:.95rem}
+  .tcard p{color:var(--mut); margin-top:11px; font-size:1.09rem; position:relative}
+  .tcard .when{margin-top:16px; display:inline-block; font-weight:800; padding:8px 15px; border-radius:999px; font-size:.98rem; position:relative}
+  .when.now{background:rgba(52,211,153,.16); color:#7bf0c4; border:1px solid rgba(52,211,153,.45)}
+  .when.soon{background:rgba(255,176,32,.14); color:#ffd98a; border:1px solid rgba(255,176,32,.45)}
+
+  /* updates + footer */
+  .updates{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .upd{padding:26px}
+  .upd .ic{font-size:1.8rem; margin-bottom:10px}
+  .upd h3{font-size:1.28rem; font-weight:800; margin-bottom:6px}
+  .upd p{color:var(--mut); font-size:1.03rem}
+  footer{margin-top:76px; border-top:1px solid var(--line); padding:34px 0 48px; color:var(--dim); font-size:1rem}
+  footer .wrap{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; align-items:center}
+
+  @media (max-width:980px){
+    .services{grid-template-columns:repeat(2,1fr)}
+    .rates{grid-template-columns:repeat(2,1fr)}
+    .cities{grid-template-columns:repeat(3,1fr)}
+    .calc{grid-template-columns:1fr}
+    .live-stats{display:none}
+  }
+  @media (max-width:680px){
+    body{font-size:17px}
+    nav{display:none}
+    .brand{font-size:1.12rem}
+    .brand small{font-size:.56rem; letter-spacing:.16em; white-space:nowrap}
+    .mock{font-size:.72rem; padding:7px 10px}
+    .stage{min-height:0}
+    .hero-copy{padding:110px 24px 252px}
+    .kicker{font-size:.8rem; letter-spacing:.1em; padding:8px 13px}
+    .sun{width:104px;height:104px;top:16px;right:5%}
+    .slider-ui{left:24px; bottom:196px}
+    .prow.r1{display:none}
+    .pv{width:118px;height:78px}
+    .comp,.tech,.updates{grid-template-columns:1fr}
+    .rates{grid-template-columns:1fr}
+    .cities{grid-template-columns:repeat(2,1fr)}
+    .services{grid-template-columns:1fr}
+    .out-grid{grid-template-columns:1fr 1fr}
+    .calc-in,.calc-out{padding:24px 20px}
+    .co{flex-direction:column; gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="orb" aria-hidden="true"></span><span>SOLAR&nbsp;PK<small>PAKISTAN SOLAR GUIDE</small></span></a>
+    <nav aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#rates">Rates</a>
+      <a href="#companies">Companies</a>
+      <a href="#cities">Cities</a>
+      <a href="#technology">Technology</a>
+      <a href="#news">News</a>
+      <a href="#faq">Sawal Jawab</a>
+    </nav>
+    <span class="mock" id="todayRate">AAJ KE RATES</span>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ======= 3D ANIMATED SLIDER ======= -->
+  <div class="hero">
+    <div class="stage" id="stage" data-slide="0">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="beams" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"><div class="rays" id="rays"></div><div class="core"></div></div>
+
+      <svg class="wires" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wire" d="M-20,58 Q300,128 620,66 T1240,52"/>
+        <path class="wire wire-glow" d="M-20,58 Q300,128 620,66 T1240,52"/>
+        <path class="wire" d="M-20,96 Q320,168 640,104 T1240,90"/>
+        <path class="wire wire-glow" d="M-20,96 Q320,168 640,104 T1240,90" style="animation-delay:.4s"/>
+        <line class="pole" x1="58" y1="52" x2="58" y2="230"/>
+        <line class="pole-arm" x1="16" y1="66" x2="100" y2="66"/>
+        <line class="pole-edge" x1="54" y1="56" x2="54" y2="228"/>
+        <line class="pole" x1="1136" y1="40" x2="1136" y2="230"/>
+        <line class="pole-arm" x1="1092" y1="54" x2="1180" y2="54"/>
+        <line class="pole-edge" x1="1132" y1="44" x2="1132" y2="228"/>
+      </svg>
+
+      <div class="ground" aria-hidden="true"></div>
+      <div class="panel-field" aria-hidden="true">
+        <div class="prow r1"><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div></div>
+        <div class="prow r2"><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div></div>
+        <div class="prow r3"><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div></div>
+      </div>
+
+      <div class="hero-copy">
+        <span class="kicker"><span class="dot"></span> PAKISTAN SOLAR GUIDE</span>
+
+        <div class="slide on">
+          <h1>Sooraj ki roshni,<br><span class="hl">bijli ka bill khatam.</span></h1>
+          <p>Ghar ki chhat par solar panels lagao, din bhar muft bijli banao aur har mahine hazaron rupay bachao. Pehle apna bill daal kar hisaab dekho.</p>
+        </div>
+        <div class="slide">
+          <h1>Factory aur dukaan ke liye<br><span class="hl">bara system, bari bachat.</span></h1>
+          <p>Din ke waqt machinein sooraj se chalao. 10 kW se 100 kW tak ke system ka kharcha aur wapsi ka waqt calculator mein foran maloom karo.</p>
+        </div>
+        <div class="slide">
+          <h1>Load shedding mein bhi<br><span class="hl">roshni band nahi hogi.</span></h1>
+          <p>Lithium battery ke saath raat ko bhi bijli milegi. Kaunsi battery kitni der chalegi aur kitne ki milegi — sab rates yahan saaf likhe hain.</p>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-sun" href="#calculator">☀️ Apna hisaab lagao</a>
+          <a class="btn btn-ghost" href="#rates">Aaj ke takhmini rates</a>
+        </div>
+      </div>
+
+      <div class="slider-ui">
+        <button class="arrow" id="prev" aria-label="Pichli slide">‹</button>
+        <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+        <button class="arrow" id="next" aria-label="Agli slide">›</button>
+      </div>
+
+      <div class="live-stats" aria-hidden="true">
+        <div class="stat"><b id="statKw">5.4 kW</b><span>abhi ban rahi bijli</span></div>
+        <div class="stat"><b id="statSave">Rs 1,240</b><span>aaj ki bachat</span></div>
+      </div>
+    </div>
+
+    <!-- services -->
+    <div class="services">
+      <article class="card svc"><div class="ic">🏠</div><h3>Ghar ka solar</h3><p>3 kW se 15 kW tak — AC, fridge, pankhay aur poora ghar sooraj se.</p></article>
+      <article class="card svc"><div class="ic">🏭</div><h3>Factory / dukaan</h3><p>Din ka load solar par, generator ka kharcha khatam, munafa zyada.</p></article>
+      <article class="card svc"><div class="ic">🔋</div><h3>Battery backup</h3><p>Lithium battery ke saath raat aur load shedding mein bhi bijli.</p></article>
+      <article class="card svc"><div class="ic">🌾</div><h3>Tube well</h3><p>Khet ke liye solar pump — diesel khatam, paani sooraj se.</p></article>
+    </div>
+  </div>
+
+  <!-- ======= CALCULATOR ======= -->
+  <section id="calculator">
+    <div class="sec-head">
+      <span class="tag">SOLAR CALCULATOR</span>
+      <h2>Apna bill daalo, <span class="amber">poora hisaab</span> dekho</h2>
+      <p>Mahine ka bijli ka bill aur apna sheher chuno. Hum bata denge kitne kW ka system chahiye, kitni battery lagegi, kul kharcha kitna hoga aur paisa kitne saal mein wapas aayega.</p>
+    </div>
+
+    <div class="calc">
+      <div class="card calc-in">
+        <div class="field">
+          <label for="bill">Mahine ka bijli ka bill <output id="billOut">Rs 30,000</output></label>
+          <input type="range" id="bill" min="5000" max="200000" step="1000" value="30000">
+          <div class="range-ends"><span>Rs 5,000</span><span>Rs 2,00,000</span></div>
+        </div>
+
+        <div class="field">
+          <label for="citySel">Apna sheher</label>
+          <select id="citySel"></select>
+        </div>
+
+        <div class="field" style="margin-bottom:6px">
+          <label>Battery chahiye?</label>
+          <div class="seg" id="battSeg" role="group" aria-label="Battery choice">
+            <button type="button" data-b="0">Battery nahi</button>
+            <button type="button" data-b="1" class="on">Thora backup</button>
+            <button type="button" data-b="2">Poora backup</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card calc-out" aria-live="polite">
+        <h3>🧮 Aap ke liye tajweez</h3>
+        <div class="out-grid">
+          <div class="out"><span>System ka size</span><b id="oKw">—</b></div>
+          <div class="out"><span>Panels (585W)</span><b id="oPanels">—</b></div>
+          <div class="out"><span>Battery</span><b id="oBatt">—</b></div>
+          <div class="out"><span>Chhat ki jagah</span><b id="oRoof">—</b></div>
+          <div class="out"><span>Mahine ki bachat</span><b id="oSave">—</b></div>
+          <div class="out"><span>Paisa wapas</span><b id="oPay">—</b></div>
+          <div class="out big"><span>Kul takhmini kharcha</span><b id="oCost">—</b></div>
+        </div>
+        <p class="note">⚠️ Ye hisaab <b>takhmini</b> hai — asal kharcha ghar ki wiring, structure aur market rate par munhasir hai. Lagane se pehle 2–3 companies se quotation zaroor lein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= RATES ======= -->
+  <section id="rates">
+    <div class="sec-head">
+      <span class="tag">TAKHMINI RATES</span>
+      <h2>Panel, battery aur inverter ke <span class="cyan">rates</span></h2>
+      <p>Neeche diye gaye rates Pakistan market ke takhmini rates hain taake aap ko andaza ho jaye. Dollar aur market ke hisaab se rates badalte rehte hain.</p>
+    </div>
+    <div class="rates" id="rateGrid"></div>
+    <p class="note" style="margin-top:18px">📌 Rates <b>takhmini</b> hain, live market rate nahi. Khareedne se pehle usi din ka rate confirm karein aur warranty card lazmi lein.</p>
+  </section>
+
+  <!-- ======= COMPANIES ======= -->
+  <section id="companies">
+    <div class="sec-head">
+      <span class="tag">COMPANIES KA MUQABLA</span>
+      <h2>Kaunsi company <span class="amber">kis ke liye behtar</span> hai?</h2>
+      <p>Pakistan mein sab se zyada bikne wali panel aur inverter companies — seedhi aur saaf baat, koi ghumao phirao nahi.</p>
+    </div>
+    <div class="comp" id="compGrid"></div>
+    <div class="verdict">
+      <h3>✅ Seedha mashwara</h3>
+      <p><b>Ghar ke liye:</b> Longi ya Jinko ke TOPCon panel + Inverex ya Growatt ka hybrid inverter — qeemat bhi theek, service bhi har sheher mein mil jati hai.
+      <b>Factory ke liye:</b> JA Solar / Canadian Solar panel + Huawei inverter, kyunke wahan lambi umar aur kam kharabi sab se ahem hai.
+      Jo bhi lein, <b>asal (original) hone ki tasdeeq</b> aur warranty card lazmi check karein — nakli panel market mein aam hai.</p>
+    </div>
+  </section>
+
+  <!-- ======= CITIES ======= -->
+  <section id="cities">
+    <div class="sec-head">
+      <span class="tag">SHEHER KE HISAAB SE</span>
+      <h2>Har sheher mein <span class="cyan">dhoop kitni</span> milti hai?</h2>
+      <p>Jis sheher mein dhoop zyada, wahan solar utna hi zyada faida dega. Apne sheher par click karo — calculator usi sheher ke hisaab se hisaab laga dega.</p>
+    </div>
+    <div class="cities" id="cityGrid"></div>
+  </section>
+
+  <!-- ======= TECHNOLOGY ======= -->
+  <section id="technology">
+    <div class="sec-head">
+      <span class="tag">NAYI TECHNOLOGY</span>
+      <h2>Aane wali <span class="amber">nayi technology</span></h2>
+      <p>Solar har saal behtar ho raha hai. Ye chaar cheezein aane wale waqt mein sab se zyada badlao layengi.</p>
+    </div>
+    <div class="tech">
+      <article class="card tcard">
+        <div class="glow" style="background:radial-gradient(circle,#22d3ee,transparent 65%)"></div>
+        <span class="en">TOPCON PANELS</span>
+        <h3>Zyada bijli, kam jagah</h3>
+        <p>Purane panel ke muqable mein TOPCon panel usi jagah se zyada bijli banata hai aur garmi mein bhi kam kamzor padta hai. Aaj kal Longi, Jinko aur JA Solar ke naye panel isi technology ke hain.</p>
+        <span class="when now">✔ Abhi market mein hai — yehi lein</span>
+      </article>
+      <article class="card tcard">
+        <div class="glow" style="background:radial-gradient(circle,#3b82f6,transparent 65%)"></div>
+        <span class="en">BIFACIAL PANELS</span>
+        <h3>Dono taraf se bijli</h3>
+        <p>Ye panel aage se bhi aur peeche se bhi roshni pakadta hai. Zameen ya safed chhat par lagao to neeche se takra kar aane wali roshni bhi bijli ban jati hai — factory aur bare system ke liye behtareen.</p>
+        <span class="when now">✔ Abhi market mein hai</span>
+      </article>
+      <article class="card tcard">
+        <div class="glow" style="background:radial-gradient(circle,#ffb020,transparent 65%)"></div>
+        <span class="en">SODIUM-ION BATTERY</span>
+        <h3>Sasti aur mehfooz battery</h3>
+        <p>Lithium ke muqable mein sodium-ion battery sasti padegi, garmi bardasht karegi aur aag lagne ka khatra bhi kam hoga. Pakistan ki garmi ke liye ye bohat munasib sabit ho sakti hai.</p>
+        <span class="when soon">⏳ Aane wale 1–2 saal mein aam hogi</span>
+      </article>
+      <article class="card tcard">
+        <div class="glow" style="background:radial-gradient(circle,#f472b6,transparent 65%)"></div>
+        <span class="en">AI INVERTER</span>
+        <h3>Khud seekhne wala inverter</h3>
+        <p>Naye inverter mobile app se batate hain ke kitni bijli bani, battery kitni bachi aur koi kharabi to nahi. AI wala system khud faisla karta hai ke bijli kab battery mein rakhe aur kab ghar ko de — bachat aur zyada.</p>
+        <span class="when now">✔ Huawei / Growatt mein aa chuka hai</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======= UPDATES ======= -->
+  <section id="updates">
+    <div class="sec-head">
+      <span class="tag">HAR MAHINE UPDATES</span>
+      <h2>Is website par <span class="cyan">kya update hota rahega?</span></h2>
+    </div>
+    <div class="updates">
+      <article class="card upd"><div class="ic">💰</div><h3>Naye rates</h3><p>Panel, battery aur inverter ke rates har mahine market se check karke update honge.</p></article>
+      <article class="card upd"><div class="ic">🔬</div><h3>Nayi technology</h3><p>Jo nayi cheez market mein aayegi, us ki saaf aur asaan maloomat yahan milegi.</p></article>
+      <article class="card upd"><div class="ic">📰</div><h3>Net billing khabrein</h3><p>Hukoomat ki policy aur bijli ke rate badlein to us ka asar bhi yahan samjhaya jayega.</p></article>
+    </div>
+  </section>
+
+  <section id="loadtool">
+    <div class="head"><span class="tag">LOAD CALCULATOR</span><h2>Ghar ka load gin kar <span class="cyan">system chuno</span></h2><p>AC, pankhe, fridge aur lights ki tadaad likho. Tool foran batayega kul load kitna hai aur kitne kW ka system munasib rahega.</p></div>
+    <div class="card" style="padding:24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+        <label>AC (1.5 ton)<input id="acN" type="number" min="0" value="1" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>Pankhe<input id="fanN" type="number" min="0" value="4" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>Fridge<input id="fridgeN" type="number" min="0" value="1" style="width:100%;padding:12px;border-radius:12px"></label>
+        <label>Lights<input id="lightN" type="number" min="0" value="8" style="width:100%;padding:12px;border-radius:12px"></label>
+      </div>
+      <p id="loadOut" style="margin-top:18px;font-size:1.25rem;font-weight:800"></p>
+    </div>
+  </section>
+  <section id="news">
+    <div class="head"><span class="tag">NEWS AUR GOVERNMENT OFFER</span><h2>Solar ki <span class="amber">taaza maloomat</span></h2><p>Government scheme, net metering aur rates ki khabar yahan tareekh ke saath update hogi. Koi bhi offer lene se pehle official source se confirm lazmi karein.</p></div>
+    <div class="rates">
+      <article class="card upd"><div class="ic">🏛️</div><h3>Net metering / net billing</h3><p>Zyada bijli grid ko dene ke rules badalte rehte hain. System lagane se pehle apni DISCO aur AEDB se latest rule confirm karein.</p></article>
+      <article class="card upd"><div class="ic">💰</div><h3>Daily rates update</h3><p id="rateDate">Rates takhmini hain. Rozana update ke liye neeche reminder laga lein taake rate badle to aap ko yaad rahe.</p></article>
+      <article class="card upd"><div class="ic">🔋</div><h3>Battery technology</h3><p>Lithium battery mehngi lekin lambi umar wali hai. Tubular sasti hai lekin maintenance zyada hai.</p></article>
+    </div>
+    <div class="card" style="padding:24px;margin-top:18px">
+      <h3>Rate reminder lagao</h3><p>Apna naam aur sheher save kar lo, website yaad rakhegi. Koi password nahi, koi spam nahi.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input id="remName" placeholder="Naam" style="padding:12px;border-radius:12px;flex:1"><input id="remCity" placeholder="Sheher" style="padding:12px;border-radius:12px;flex:1"><button class="btn btn-sun" id="remBtn" type="button">Reminder save karo</button></div>
+      <p id="remOut" style="margin-top:12px;font-weight:700"></p>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="head"><span class="tag">SAWAL JAWAB</span><h2>Aam <span class="cyan">sawal</span></h2></div>
+    <div class="rates">
+      <article class="card upd"><h3>5kW system kitne ka hoga?</h3><p>Panel, inverter, structure aur wiring mila kar takhmini kharcha calculator mein nikal aata hai. Asal quotation 2-3 companies se lein.</p></article>
+      <article class="card upd"><h3>Battery lazmi hai?</h3><p>Nahi. On-grid mein battery nahi hoti lekin load shedding mein bijli nahi milti. Hybrid mein battery se backup milta hai.</p></article>
+      <article class="card upd"><h3>Kaunsi company behtar hai?</h3><p>Ghar ke liye Longi ya Jinko panel aur Inverex ya Growatt inverter aam tor par theek rehta hai. Warranty aur service lazmi check karein.</p></article>
+    </div>
+  </section>
+<script>
+(function(){
+ function load(){var ac=+document.getElementById('acN').value||0,fan=+document.getElementById('fanN').value||0,fr=+document.getElementById('fridgeN').value||0,li=+document.getElementById('lightN').value||0;var w=ac*1800+fan*75+fr*200+li*15;var kw=Math.max(1,Math.ceil(w/800));document.getElementById('loadOut').textContent='Kul load takreeban '+w.toLocaleString()+' watt hai. Munasib system takreeban '+kw+' kW rahega.';}
+ ['acN','fanN','fridgeN','lightN'].forEach(function(id){document.getElementById(id).addEventListener('input',load)});load();
+ var d=new Date();document.getElementById('todayRate').textContent='RATES: '+d.toLocaleDateString('en-GB');
+ document.getElementById('remBtn').onclick=function(){var n=document.getElementById('remName').value,c=document.getElementById('remCity').value;localStorage.setItem('solarReminder',JSON.stringify({n:n,c:c}));document.getElementById('remOut').textContent='Save ho gaya '+(n||'')+' — '+(c||'')+' ke rates roz check karna yaad rahega.';};
+ var old=localStorage.getItem('solarReminder');if(old){try{var o=JSON.parse(old);document.getElementById('remOut').textContent='Aap ka reminder save hai: '+(o.n||'')+' '+(o.c||'');}catch(e){}}
+})();
+</script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:#fff">SOLAR PK</b> — Pakistan ke liye asaan solar guide</span>
+    <span>Solar PK — rates takhmini hain, khareedne se pehle usi din ka rate confirm karein.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* sun rays */
+  var rays = document.getElementById('rays'), i, r;
+  for(i=0;i<12;i++){ r=document.createElement('i'); r.style.transform='rotate('+(i*30)+'deg) translateY(-62px)'; rays.appendChild(r); }
+
+  /* ---------- slider ---------- */
+  var stage=document.getElementById('stage'),
+      slides=stage.querySelectorAll('.slide'),
+      dotsBox=document.getElementById('dots'),
+      cur=0, timer=null, dots=[];
+  slides.forEach(function(_,idx){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label','Slide '+(idx+1));
+    b.innerHTML='<i></i>';
+    b.addEventListener('click',function(){ go(idx); restart(); });
+    dotsBox.appendChild(b); dots.push(b);
+  });
+  function go(n){
+    cur=(n+slides.length)%slides.length;
+    slides.forEach(function(s,idx){ s.classList.toggle('on', idx===cur); });
+    dots.forEach(function(d,idx){ d.classList.toggle('on', idx===cur); });
+    stage.setAttribute('data-slide', cur);
+  }
+  function restart(){ clearInterval(timer); timer=setInterval(function(){ go(cur+1); }, 5200); }
+  document.getElementById('next').addEventListener('click',function(){ go(cur+1); restart(); });
+  document.getElementById('prev').addEventListener('click',function(){ go(cur-1); restart(); });
+  stage.addEventListener('mouseenter',function(){ clearInterval(timer); });
+  stage.addEventListener('mouseleave',restart);
+  go(0); restart();
+
+  /* playful live numbers in hero */
+  var kwEl=document.getElementById('statKw'), saveEl=document.getElementById('statSave'), t=0;
+  setInterval(function(){
+    t+=1;
+    var kw=5.1+Math.sin(t/3)*0.55+Math.random()*0.15;
+    kwEl.textContent=kw.toFixed(1)+' kW';
+    saveEl.textContent='Rs '+(1180+Math.round(t*7)%420).toLocaleString('en-PK');
+  },1600);
+
+  /* ---------- data ---------- */
+  var CITIES=[
+    {name:'Karachi',    sun:5.8, note:'Samandar kinare — nami zyada, zang se bachne wala structure lagayein.'},
+    {name:'Lahore',     sun:5.2, note:'Sardiyon mein dhund/smog — panel ki safai ka khaas khayal rakhein.'},
+    {name:'Islamabad',  sun:5.0, note:'Baarish zyada — mazboot structure aur achi fitting lazmi hai.'},
+    {name:'Faisalabad', sun:5.4, note:'Factory load zyada — din wala system bohat faida dega.'},
+    {name:'Multan',     sun:5.9, note:'Garmi bohat — panel ke neeche hawa ka gap zaroor rakhein.'},
+    {name:'Peshawar',   sun:5.3, note:'Dhool zyada — har 2 haftay panel saaf karne se bijli zyada milegi.'},
+    {name:'Quetta',     sun:6.2, note:'Pakistan ki sab se zyada dhoop — solar ka sab se zyada faida yahan.'},
+    {name:'Hyderabad',  sun:5.9, note:'Tez dhoop aur garmi — achi quality ka inverter chunein.'},
+    {name:'Rawalpindi', sun:5.0, note:'Islamabad jaisa mausam — chhat ki jagah pehle naap lein.'},
+    {name:'Gujranwala', sun:5.2, note:'Industry sheher — dukaan/factory ke liye bara system munasib.'}
+  ];
+
+  var RATES=[
+    {ic:'☀️', hot:true,  name:'Solar Panel 585W', what:'TOPCon, Longi / Jinko / JA Solar jaisi company', price:'Rs 18,000 – 24,000', per:'fi panel (takhmini)'},
+    {ic:'🔋', hot:true,  name:'Lithium Battery 5 kWh', what:'Raat ko 4–6 ghante aam ghar ka load', price:'Rs 2.8 – 3.8 lakh', per:'fi battery (takhmini)'},
+    {ic:'🔋', hot:false, name:'Lithium Battery 10 kWh', what:'Poori raat AC samet backup ke liye', price:'Rs 5.2 – 7.0 lakh', per:'fi battery (takhmini)'},
+    {ic:'🪫', hot:false, name:'Tubular Battery 200Ah', what:'Sasta backup, lekin umar lithium se kam', price:'Rs 85,000 – 1.15 lakh', per:'fi battery (takhmini)'},
+    {ic:'⚡', hot:true,  name:'Hybrid Inverter 5–6 kW', what:'Inverex / Growatt — battery ke saath chalta hai', price:'Rs 1.6 – 2.6 lakh', per:'fi inverter (takhmini)'},
+    {ic:'⚡', hot:false, name:'Hybrid Inverter 10 kW', what:'Bare ghar ya chhoti factory ke liye', price:'Rs 3.2 – 4.8 lakh', per:'fi inverter (takhmini)'},
+    {ic:'🔌', hot:false, name:'On-Grid Inverter 10 kW', what:'Battery ke baghair, sirf bill kam karne ke liye', price:'Rs 2.2 – 3.4 lakh', per:'fi inverter (takhmini)'},
+    {ic:'🏗️', hot:false, name:'Structure + Fitting', what:'Lohe ka frame, taarein aur lagane ki mazdoori', price:'Rs 18,000 – 28,000', per:'fi kW (takhmini)'},
+    {ic:'🏠', hot:true,  name:'Poora 5 kW System', what:'Panel + inverter + battery + fitting sab mila kar', price:'Rs 9 – 12 lakh', per:'kul kharcha (takhmini)'}
+  ];
+
+  var COMPANIES=[
+    {name:'Longi', type:'PANEL COMPANY', color:'linear-gradient(145deg,#2563eb,#0a2f7d)', ini:'Lo',
+     desc:'Duniya ki sab se bari panel companies mein se ek. TOPCon panel bohat mashhoor, quality par bharosa zyada.',
+     best:'Ghar aur factory dono ke liye mehfooz intekhaab.'},
+    {name:'Jinko Solar', type:'PANEL COMPANY', color:'linear-gradient(145deg,#0891b2,#155e75)', ini:'Ji',
+     desc:'Qeemat aur quality ka acha tawazun. Pakistan mein asaani se mil jata hai, nakli se bachna zaroori hai.',
+     best:'Kam budget mein achi quality chahiye to ye.'},
+    {name:'JA Solar', type:'PANEL COMPANY', color:'linear-gradient(145deg,#059669,#064e3b)', ini:'JA',
+     desc:'Bare aur factory system mein zyada istemal hota hai. Lambi umar aur mazbooti ke liye jana jata hai.',
+     best:'Factory aur bare system ke liye.'},
+    {name:'Canadian Solar', type:'PANEL COMPANY', color:'linear-gradient(145deg,#dc2626,#7f1d1d)', ini:'Ca',
+     desc:'Purani aur bharosay wali company, lekin Pakistan mein qeemat aam tor par thori zyada hoti hai.',
+     best:'Jahan quality sab se pehle ho, qeemat baad mein.'},
+    {name:'Inverex', type:'INVERTER COMPANY', color:'linear-gradient(145deg,#d97706,#78350f)', ini:'In',
+     desc:'Pakistani brand — service aur spare parts har sheher mein mil jate hain. Ghar ke hybrid system mein sab se aam.',
+     best:'Ghar ke liye, service ki fikar khatam.'},
+    {name:'Growatt', type:'INVERTER COMPANY', color:'linear-gradient(145deg,#16a34a,#14532d)', ini:'Gr',
+     desc:'Mobile app aur monitoring bohat achi. Qeemat munasib aur kharabi kam — ghar aur dukaan dono ke liye theek.',
+     best:'App se hisaab dekhna ho to ye best hai.'},
+    {name:'Huawei', type:'INVERTER COMPANY', color:'linear-gradient(145deg,#e11d48,#881337)', ini:'Hu',
+     desc:'Sab se advanced aur mazboot inverter, AI features ke saath. Qeemat zyada, lekin umar aur performance top ki.',
+     best:'Factory aur bare system ke liye number one.'}
+  ];
+
+  /* ---------- render rates / companies / cities ---------- */
+  document.getElementById('rateGrid').innerHTML = RATES.map(function(x){
+    return '<article class="card rate'+(x.hot?' hot':'')+'"><div class="ric">'+x.ic+'</div><h3>'+x.name+'</h3>'+
+           '<p class="what">'+x.what+'</p><div class="price">'+x.price+'</div><div class="per">'+x.per+'</div></article>';
+  }).join('');
+
+  document.getElementById('compGrid').innerHTML = COMPANIES.map(function(c){
+    return '<article class="card co"><div class="badge" style="background:'+c.color+'">'+c.ini+'</div><div>'+
+           '<span class="type">'+c.type+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p>'+
+           '<p class="best">✔ Best kis ke liye: <b>'+c.best+'</b></p></div></article>';
+  }).join('');
+
+  var citySel=document.getElementById('citySel');
+  citySel.innerHTML = CITIES.map(function(c,idx){
+    return '<option value="'+idx+'">'+c.name+' — roz takreeban '+c.sun+' ghante tez dhoop</option>';
+  }).join('');
+  citySel.value='1'; /* Lahore default */
+
+  document.getElementById('cityGrid').innerHTML = CITIES.map(function(c,idx){
+    var pct=Math.round((c.sun-4.4)/(6.4-4.4)*100);
+    return '<button type="button" class="card city" data-city="'+idx+'"><h3>'+c.name+'</h3>'+
+           '<div class="sunbar"><i style="width:'+pct+'%"></i></div>'+
+           '<span class="hrs">☀️ '+c.sun+' ghante dhoop / roz</span><p>'+c.note+'</p>'+
+           '<span class="go">Is sheher ka hisaab lagao →</span></button>';
+  }).join('');
+
+  document.querySelectorAll('.city').forEach(function(el){
+    el.addEventListener('click',function(){
+      citySel.value=el.getAttribute('data-city');
+      calc();
+      document.getElementById('calculator').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* ---------- calculator ---------- */
+  var billEl=document.getElementById('bill'), billOut=document.getElementById('billOut'),
+      battMode=1;
+  var segBtns=document.querySelectorAll('#battSeg button');
+  segBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      segBtns.forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); battMode=parseInt(b.getAttribute('data-b'),10); calc();
+    });
+  });
+
+  function lakh(n){
+    if(n>=100000) return 'Rs '+(n/100000).toFixed(1).replace(/\.0$/,'')+' lakh';
+    return 'Rs '+Math.round(n).toLocaleString('en-PK');
+  }
+  function calc(){
+    var bill=parseInt(billEl.value,10);
+    billOut.textContent='Rs '+bill.toLocaleString('en-PK');
+    var city=CITIES[parseInt(citySel.value,10)];
+    var units=bill/55; /* takhmini fi unit rate */
+    var kwRaw=units/(30*city.sun*0.82);
+    var sizes=[3,5,6,8,10,12,15,20,25,30,40,50];
+    var kw=sizes[sizes.length-1];
+    for(var s=0;s<sizes.length;s++){ if(kwRaw<=sizes[s]){ kw=sizes[s]; break; } }
+    var panels=Math.ceil(kw*1000/585);
+    var battKwh = battMode===0 ? 0 : (battMode===1 ? (kw<=6?5:10) : (kw<=6?10:(kw<=12?15:20)));
+    var cost = kw*150000 + battKwh*68000;
+    var save = Math.min(bill*0.82, kw*city.sun*30*0.82*55);
+    var payback = cost/(save*12);
+    document.getElementById('oKw').innerHTML=kw+' <small>kW</small>';
+    document.getElementById('oPanels').innerHTML=panels+' <small>panel</small>';
+    document.getElementById('oBatt').innerHTML=battKwh? battKwh+' <small>kWh lithium</small>' : 'Baghair <small>battery</small>';
+    document.getElementById('oRoof').innerHTML='~'+(kw*100)+' <small>sq ft</small>';
+    document.getElementById('oSave').textContent=lakh(save)+' / mahina';
+    document.getElementById('oPay').innerHTML='~'+payback.toFixed(1)+' <small>saal</small>';
+    document.getElementById('oCost').textContent=lakh(cost*0.88)+' – '+lakh(cost*1.12);
+  }
+  billEl.addEventListener('input',calc);
+  citySel.addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>
