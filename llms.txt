@@ -21,3 +21,4 @@
 - [Muft solar Punjab criteria](https://solar-pk.duckdns.org/muft-solar-punjab/): 0-200 units, 2kW load, balloting aur exclusions, official portal source ke saath.
 - [Solar panel safai](https://solar-pk.duckdns.org/solar-panel-safai/): Panel kab aur kaise dhona chahiye.
 - [Solar system life checklist](https://solar-pk.duckdns.org/solar-panel-life/): Panel, inverter aur battery ki umar badhana aur monthly checking.
+- [Lithium battery Pakistan](https://solar-pk.duckdns.org/lithium-battery-pakistan/): 5kWh qeemat, backup time aur tubular se muqabla.
