@@ -1,9 +1,9 @@
 # Solar PK
 
-> Pakistan ke liye muft solar calculator, takhmini rates, companies comparison aur sheher guides. Rates takhmini hain, last update 31 December 2026.
+> Pakistan ke liye muft solar calculator, takhmini rates, companies comparison aur sheher guides. Rates takhmini hain, last update 2 January 2027. Net billing export rate 2027 ke liye Rs 10.20 ki tajweez hai, gazette notification baki hai (2026: Rs 8.13).
 
 - [Solar calculator aur rates](https://solar-pk.duckdns.org/): Bill se system size, kharcha, battery aur payback.
-- [Net metering guide](https://solar-pk.duckdns.org/net-metering-pakistan/): Net metering aur net billing asaan alfaaz mein.
+- [Net metering guide](https://solar-pk.duckdns.org/net-metering-pakistan/): Net metering aur net billing asaan alfaaz mein, 2027 export rate update ke saath.
 - [3kW solar system Pakistan](https://solar-pk.duckdns.org/3kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
 - [5kW solar system Pakistan](https://solar-pk.duckdns.org/5kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
 - [10kW solar system Pakistan](https://solar-pk.duckdns.org/10kw-solar-system-pakistan/): Qeemat, panels aur mahine ke units.
